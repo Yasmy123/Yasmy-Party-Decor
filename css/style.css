@@ -1,0 +1,303 @@
+:root {
+  --pink: #ff5c9e;
+  --dark: #111;
+  --muted: #666;
+  --card: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial;
+  margin: 0;
+  background: #fafafa;
+  color: var(--dark);
+}
+
+header {
+  background: linear-gradient(90deg, #fff 0%, #f8f5ff 100%);
+  padding: 18px 20px;
+  border-bottom: 1px solid #eee;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.nav {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--pink), #ff8fb8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.brand-title {
+  font-weight: 800;
+}
+
+.brand-subtitle {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+nav a {
+  margin-left: 14px;
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: 600;
+}
+
+.hero {
+  max-width: 1100px;
+  margin: 28px auto;
+  padding: 28px 18px;
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 20px;
+  align-items: center;
+}
+
+.hero .intro h1 {
+  font-size: 32px;
+  margin: 0 0 10px;
+}
+
+.hero .intro p {
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+
+.cta {
+  display: inline-block;
+  background: var(--pink);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.spacer-18 {
+  height: 18px;
+}
+
+.spacer-12 {
+  height: 12px;
+}
+
+.card {
+  background: var(--card);
+  padding: 14px;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(20, 20, 40, 0.05);
+}
+
+.services-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+.contact-quick {
+  text-align: center;
+}
+
+.contact-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.contact-quick img {
+  width: 100%;
+  border-radius: 8px;
+  display: block;
+}
+
+.gallery-wrap {
+  max-width: 1100px;
+  margin: 18px auto;
+  padding: 0 18px;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.grid img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  cursor: pointer;
+}
+
+.videos {
+  max-width: 1100px;
+  margin: 28px auto;
+  padding: 0 18px;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.video-card {
+  background: #000;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.video-card iframe {
+  width: 100%;
+  height: 200px;
+  border: 0;
+  display: block;
+}
+
+.contact {
+  max-width: 900px;
+  margin: 28px auto;
+  padding: 18px;
+}
+
+form {
+  display: grid;
+  gap: 10px;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+.row .col {
+  flex: 1;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 15px;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.btn {
+  background: var(--pink);
+  color: white;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.foot-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+footer {
+  padding: 18px;
+  border-top: 1px solid #eee;
+  margin-top: 30px;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  cursor: pointer;
+  z-index: 9999;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 95%;
+  max-height: 90%;
+  border-radius: 8px;
+}
+
+.consent-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.submit-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.form-message {
+  font-size: 14px;
+}
+
+@media (max-width: 880px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .hero .card {
+    order: 2;
+  }
+  .hero .intro {
+    order: 1;
+  }
+}

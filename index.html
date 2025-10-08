@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yasmy Party Decor</title>
+  <meta name="description" content="Decoraciones personalizadas para fiestas infantiles y eventos - Yasmy Party Decor" />
+  <style>
+    :root{--pink:#ff5c9e;--dark:#111;--muted:#666;--card:#fff;}
+    *{box-sizing:border-box}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;margin:0;background:#fafafa;color:var(--dark);}
+    header{background:linear-gradient(90deg,#fff 0%, #f8f5ff 100%);padding:18px 20px;border-bottom:1px solid #eee;position:sticky;top:0;z-index:50}
+    .nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--pink),#ff8fb8);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav a{margin-left:14px;text-decoration:none;color:var(--dark);font-weight:600}
+    .hero{max-width:1100px;margin:28px auto;padding:28px 18px;display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:center}
+    .hero .intro h1{font-size:32px;margin:0 0 10px}
+    .hero .intro p{color:var(--muted);margin:0 0 16px}
+    .cta{display:inline-block;background:var(--pink);color:white;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700}
+    .card{background:var(--card);padding:14px;border-radius:14px;box-shadow:0 6px 18px rgba(20,20,40,0.05)}
+
+    /* Gallery */
+    .gallery-wrap{max-width:1100px;margin:18px auto;padding:0 18px}
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+    .grid img{width:100%;height:140px;object-fit:cover;border-radius:10px;display:block}
+
+    /* Videos */
+    .videos{max-width:1100px;margin:28px auto;padding:0 18px}
+    .video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+    .video-card{background:#000;border-radius:10px;overflow:hidden}
+    .video-card iframe{width:100%;height:200px;border:0;display:block}
+
+    /* Contact */
+    .contact{max-width:900px;margin:28px auto;padding:18px}
+    form{display:grid;gap:10px}
+    .row{display:flex;gap:10px}
+    .row .col{flex:1}
+    input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;font-size:15px}
+    textarea{min-height:120px;resize:vertical}
+    .btn{background:var(--pink);color:white;padding:12px 16px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+    .muted{color:var(--muted);font-size:14px}
+
+    footer{padding:18px;border-top:1px solid #eee;margin-top:30px}
+    .foot-wrap{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+
+    /* Modal lightbox */
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:none;align-items:center;justify-content:center;padding:24px}
+    .lightbox.active{display:flex}
+    .lightbox img{max-width:95%;max-height:90%;border-radius:8px}
+
+    @media (max-width:880px){.hero{grid-template-columns:1fr;}.hero .card{order:2}.hero .intro{order:1}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">YP</div>
+        <div>
+          <div style="font-weight:800">Yasmy Party Decor</div>
+          <div style="font-size:13px;color:var(--muted)">Decoración personalizada · The Woodlands & Houston</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#fotos">Fotos</a>
+        <a href="#videos">Videos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="intro">
+        <h1>Transformamos tus ideas en fiestas inolvidables</h1>
+        <p class="muted">Especialistas en decoración con globos, backdrops y diseños temáticos. Dale un toque 'wow' a tu evento con Yasmy Party Decor.</p>
+        <a class="cta" href="#contacto">Solicita una cotización</a>
+        <div style="height:18px"></div>
+        <div class="card">
+          <strong>Servicios destacados</strong>
+          <ul style="margin:8px 0 0;padding-left:18px;color:var(--muted)">
+            <li>Decoración con globos y arcos</li>
+            <li>Backdrops temáticos y montaje</li>
+            <li>Mesas y sillas, accesorios</li>
+            <li>Diseño personalizado y montaje</li>
+          </ul>
+        </div>
+      </div>
+
+      <aside class="card" style="text-align:center">
+        <div style="font-weight:700;margin-bottom:8px">Contacto rápido</div>
+        <div class="muted">Tel: +1 (___) ___-____</div>
+        <div class="muted">Email: hola@yasmypartydecor.com</div>
+        <div style="height:12px"></div>
+        <img src="Imagines/thumbnail_IMG_1815.jpg" alt="Woman holding a large teddy bear with a pink ribbon in a festive party setting decorated with pink and gold balloons, a wicker chair with floral arrangements, and decorative blocks spelling BABY. The environment is cheerful and welcoming, suggesting a baby shower or celebration." style="width:100%;border-radius:8px;">
+      </aside>
+    </section>
+
+    <!-- Fotos -->
+    <section id="fotos" class="gallery-wrap">
+      <div class="section-title">
+        <h2>Galería de fotos</h2>
+        <div class="muted">Haz click para ampliar</div>
+      </div>
+      <div class="grid">
+        <img src="Imagines/thumbnail_IMG_2011.jpg" alt="Large illuminated letters spelling GRA surrounded by clusters of silver, white, and blue balloons in various sizes, with a metallic star-shaped balloon above. The setting is a bright indoor space with large windows and modern decor, creating a festive and celebratory atmosphere." data-full="https://via.placeholder.com/1200x800.png?text=Fiesta+1" onclick="openLightbox(event)">
+        <img src="Imagines/thumbnail_IMG_5240.jpg" alt="Avatar themed party setup with blue and teal balloons, illuminated number seven, themed treats and decorations, and a person sitting cross-legged in front of a round sign that reads AVATAR. The background features vibrant blue and purple colors with fantasy elements, creating a festive and immersive atmosphere." data-full="https://via.placeholder.com/1200x800.png?text=Fiesta+2" onclick="openLightbox(event)">
+        <img src="Imagines/thumbnail_IMG_5936.jpg" alt="Elegant event space with a grand curved staircase and chandelier, featuring a pastel pink balloon arrangement and floral decorations on white pedestals. The setup includes round tables with white linens and gold chairs, creating a festive and sophisticated atmosphere. The mood is joyful and celebratory" data-full="https://via.placeholder.com/1200x800.png?text=Fiesta+3" onclick="openLightbox(event)">
+        <img src="Imagines/thumbnail_IMG_5990_jpg.jpg" alt="White dessert cart decorated with large pastel pink balloons, displaying elegant treats on a pink cake stand and trays. The setting is a bright indoor event space with wood flooring and white paneled walls, creating a cheerful and festive atmosphere" data-full="https://via.placeholder.com/1200x800.png?text=Fiesta+4" onclick="openLightbox(event)">
+        <img src="Imagines/thumbnail_IMG_6449.jpg" alt="Woman sitting cross-legged on a light pink polka dot floor in front of a pastel balloon arrangement and white party decor stands. The background includes a staircase with floral decorations and a sign that reads Mi Bautizo y Mi Primera Comunión. The scene feels festive and welcoming, suggesting a celebration or special event" data-full="https://via.placeholder.com/1200x800.png?text=Fiesta+5" onclick="openLightbox(event)">
+        <img src="Imagines/thumbnail_IMG_8451.jpg" alt="Table centerpiece featuring a small teacup character with a smiling face, a pink rose in a glass vase, and a decorative invitation card with gold castle cutout and the name Ryhanna XV. The table is set with pink tablecloth, candles, and elegant glassware, creating a festive and joyful atmosphere for a celebration" data-full="https://via.placeholder.com/1200x800.png?text=Fiesta+6" onclick="openLightbox(event)">
+      </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+      <img id="lightbox-img" src="" alt="Ampliada">
+    </div>
+
+    <!-- Videos -->
+    <section id="videos" class="videos">
+<div class="section-title">
+<h2>Videos</h2>
+<div class="muted">Detrás de cámaras y montajes</div>
+</div>
+<div class="video-grid">
+<div class="video-card">
+<!-- Reemplaza el src con el enlace embed de un video válido -->
+<video controls style="width:100%;height:200px;border:0;display:block" title="Video 1">
+   <source src="Video/IMG_8842.mp4" type="video/mp4">
+  Tu navegador no soporta la reproducción de video.
+</video>
+</div>
+</div>
+</section>
+
+    <!-- Contact -->
+    <section id="contacto" class="contact">
+      <div class="section-title">
+        <h2>Contacto y solicitud</h2>
+        <div class="muted">Cuéntanos sobre tu evento y te enviaremos una cotización</div>
+      </div>
+
+      <form id="contactForm">
+        <div class="row">
+          <div class="col">
+            <label for="name" class="muted">Nombre</label>
+            <input id="name" name="name" type="text" placeholder="Tu nombre completo" required />
+          </div>
+          <div class="col">
+            <label for="phone" class="muted">Teléfono</label>
+            <input id="phone" name="phone" type="tel" placeholder="(555) 555-5555" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <label for="email" class="muted">Email</label>
+            <input id="email" name="email" type="email" placeholder="correo@ejemplo.com" required />
+          </div>
+          <div class="col">
+            <label for="eventdate" class="muted">Fecha del evento</label>
+            <input id="eventdate" name="eventdate" type="date" />
+          </div>
+        </div>
+
+        <label for="service" class="muted">Tipo de servicio</label>
+        <select id="service" name="service">
+          <option value="globos">Decoración con globos</option>
+          <option value="backdrop">Backdrop temático</option>
+          <option value="mesas">Mesas y sillas</option>
+          <option value="completo">Paquete completo</option>
+        </select>
+
+        <label for="message" class="muted">Mensaje</label>
+        <textarea id="message" name="message" placeholder="Cuéntanos detalles: número de invitados, tema, colores, presupuesto aproximado..."></textarea>
+
+        <div style="display:flex;align-items:center;gap:8px">
+          <input id="consent" type="checkbox" required />
+          <label for="consent" class="muted">Acepto que se contacten conmigo sobre mi solicitud.</label>
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:center">
+          <button type="submit" class="btn">Enviar solicitud</button>
+          <div id="formMsg" class="muted" style="font-size:14px"></div>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="foot-wrap">
+      <div class="muted">© "Yasmy Party Decor" - Todos los derechos reservados</div>
+      <div class="muted">Síguenos: Instagram · Facebook</div>
+    </div>
+  </footer>
+
+  <script>
+    // Lightbox functions
+    function openLightbox(e){
+      const src = e.currentTarget.getAttribute('data-full') || e.currentTarget.src;
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      img.src = src;
+      lb.classList.add('active');
+    }
+    function closeLightbox(e){
+      const lb = document.getElementById('lightbox');
+      if (e && e.target !== lb) return; // only close when background clicked
+      lb.classList.remove('active');
+      document.getElementById('lightbox-img').src = '';
+    }
+
+    // Simple form handler (replace with real backend integration)
+    document.getElementById('contactForm').addEventListener('submit', function(ev){
+      ev.preventDefault();
+      const form = ev.currentTarget;
+      const data = new FormData(form);
+      // Here you would send data to your server (fetch to API or Formspree/Jotform)
+      // For demo we show a success message and clear the form
+      document.getElementById('formMsg').textContent = 'Enviando...';
+      setTimeout(()=>{
+        document.getElementById('formMsg').textContent = '¡Gracias! Tu solicitud ha sido recibida. Responderemos pronto.';
+        form.reset();
+      },800);
+    });
+  </script>
+</body>
+</html>
+
+    
