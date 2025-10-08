@@ -8,12 +8,13 @@
   <style>
     :root{--pink:#ff5c9e;--dark:#111;--muted:#666;--card:#fff;}
     *{box-sizing:border-box}
-    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;margin:0;background:#fafafa;color:var(--dark);}
+    body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;margin:0;background:#fafafa;color:var(--dark);}
     header{background:linear-gradient(90deg,#fff 0%, #f8f5ff 100%);padding:18px 20px;border-bottom:1px solid #eee;position:sticky;top:0;z-index:50}
     .nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
     .brand{display:flex;align-items:center;gap:12px}
     .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--pink),#ff8fb8);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
-    nav a{margin-left:14px;text-decoration:none;color:var(--dark);font-weight:600}
+    nav ul{display:flex;gap:14px;list-style:none;margin:0;padding:0;align-items:center}
+    nav a{text-decoration:none;color:var(--dark);font-weight:600}
     .hero{max-width:1100px;margin:28px auto;padding:28px 18px;display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:center}
     .hero .intro h1{font-size:32px;margin:0 0 10px}
     .hero .intro p{color:var(--muted);margin:0 0 16px}
@@ -24,13 +25,13 @@
     .gallery-wrap{max-width:1100px;margin:18px auto;padding:0 18px}
     .section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-    .grid img{width:100%;height:140px;object-fit:cover;border-radius:10px;display:block}
+    .grid img{width:100%;height:140px;object-fit:cover;border-radius:10px;display:block;cursor:pointer}
 
     /* Videos */
     .videos{max-width:1100px;margin:28px auto;padding:0 18px}
     .video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
     .video-card{background:#000;border-radius:10px;overflow:hidden}
-    .video-card iframe{width:100%;height:200px;border:0;display:block}
+    .video-card video{width:100%;height:200px;border:0;display:block}
 
     /* Contact */
     .contact{max-width:900px;margin:28px auto;padding:18px}
@@ -43,13 +44,15 @@
     .muted{color:var(--muted);font-size:14px}
 
     footer{padding:18px;border-top:1px solid #eee;margin-top:30px}
-    .foot-wrap{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+    .foot-wrap{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 
     /* Modal lightbox */
     .lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:none;align-items:center;justify-content:center;padding:24px}
     .lightbox.active{display:flex}
-    .lightbox img{max-width:95%;max-height:90%;border-radius:8px}
+    .lightbox [role="img"]{max-width:95%;max-height:90%;border-radius:8px;display:block}
 
+    /* Small helpers */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
     @media (max-width:880px){.hero{grid-template-columns:1fr;}.hero .card{order:2}.hero .intro{order:1}}
   </style>
 </head>
@@ -57,28 +60,33 @@
   <header>
     <div class="nav">
       <div class="brand">
-        <div class="logo">YP</div>
+        <div class="logo" aria-hidden="true">YP</div>
         <div>
           <div style="font-weight:800">Yasmy Party Decor</div>
           <div style="font-size:13px;color:var(--muted)">Decoración personalizada · The Woodlands & Houston</div>
         </div>
       </div>
-      <nav>
-        <a href="#fotos">Fotos</a>
-        <a href="#videos">Videos</a>
-        <a href="#contacto">Contacto</a>
+
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="#fotos">Fotos</a></li>
+          <li><a href="#videos">Videos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero" aria-labelledby="hero-title">
       <div class="intro">
-        <h1>Transformamos tus ideas en fiestas inolvidables</h1>
-        <p class="muted">Especialistas en decoración con globos, backdrops y diseños temáticos. Dale un toque 'wow' a tu evento con Yasmy Party Decor.</p>
+        <h1 id="hero-title">Transformamos tus ideas en fiestas inolvidables</h1>
+        <p class="muted">Especialistas en decoración con globos, backdrops y diseños temáticos. Dale un toque "wow" a tu evento con Yasmy Party Decor.</p>
         <a class="cta" href="#contacto">Solicita una cotización</a>
+
         <div style="height:18px"></div>
-        <div class="card">
+
+        <div class="card" aria-hidden="false">
           <strong>Servicios destacados</strong>
           <ul style="margin:8px 0 0;padding-left:18px;color:var(--muted)">
             <li>Decoración con globos y arcos</li>
@@ -89,61 +97,62 @@
         </div>
       </div>
 
-      <aside class="card" style="text-align:center">
+      <aside class="card" style="text-align:center" aria-label="Contacto rápido">
         <div style="font-weight:700;margin-bottom:8px">Contacto rápido</div>
         <div class="muted">Tel: +1 (___) ___-____</div>
         <div class="muted">Email: hola@yasmypartydecor.com</div>
         <div style="height:12px"></div>
-        <img src="Imagines/thumbnail_IMG_1815.jpg" alt="Woman holding a large teddy bear with a pink ribbon in a festive party setting decorated with pink and gold balloons, a wicker chair with floral arrangements, and decorative blocks spelling BABY. The environment is cheerful and welcoming, suggesting a baby shower or celebration." style="width:100%;border-radius:8px;">
+        <img src="images/thumbnail_IMG_1815.jpg" alt="Decoración de fiesta con globos rosas y dorados, sillón de mimbre y peluche; ambiente para baby shower" style="width:100%;border-radius:8px;">
       </aside>
     </section>
-
-    <!-- Fotos -->
-    <section id="fotos" class="gallery-wrap">
+     <section id="fotos" class="gallery-wrap" aria-labelledby="galeria-title">
       <div class="section-title">
-        <h2>Galería de fotos</h2>
+        <h2 id="galeria-title">Galería de fotos</h2>
         <div class="muted">Haz click para ampliar</div>
       </div>
-      <div class="grid">
-        <img src="Imagines/thumbnail_IMG_2011.jpg" alt="Large illuminated letters spelling GRA surrounded by clusters of silver, white, and blue balloons in various sizes, with a metallic star-shaped balloon above. The setting is a bright indoor space with large windows and modern decor, creating a festive and celebratory atmosphere." data-full="https://via.placeholder.com/1200x800.png?text=Fiesta+1" onclick="openLightbox(event)">
-        <img src="Imagines/thumbnail_IMG_5240.jpg" alt="Avatar themed party setup with blue and teal balloons, illuminated number seven, themed treats and decorations, and a person sitting cross-legged in front of a round sign that reads AVATAR. The background features vibrant blue and purple colors with fantasy elements, creating a festive and immersive atmosphere." data-full="https://via.placeholder.com/1200x800.png?text=Fiesta+2" onclick="openLightbox(event)">
-        <img src="Imagines/thumbnail_IMG_5936.jpg" alt="Elegant event space with a grand curved staircase and chandelier, featuring a pastel pink balloon arrangement and floral decorations on white pedestals. The setup includes round tables with white linens and gold chairs, creating a festive and sophisticated atmosphere. The mood is joyful and celebratory" data-full="https://via.placeholder.com/1200x800.png?text=Fiesta+3" onclick="openLightbox(event)">
-        <img src="Imagines/thumbnail_IMG_5990_jpg.jpg" alt="White dessert cart decorated with large pastel pink balloons, displaying elegant treats on a pink cake stand and trays. The setting is a bright indoor event space with wood flooring and white paneled walls, creating a cheerful and festive atmosphere" data-full="https://via.placeholder.com/1200x800.png?text=Fiesta+4" onclick="openLightbox(event)">
-        <img src="Imagines/thumbnail_IMG_6449.jpg" alt="Woman sitting cross-legged on a light pink polka dot floor in front of a pastel balloon arrangement and white party decor stands. The background includes a staircase with floral decorations and a sign that reads Mi Bautizo y Mi Primera Comunión. The scene feels festive and welcoming, suggesting a celebration or special event" data-full="https://via.placeholder.com/1200x800.png?text=Fiesta+5" onclick="openLightbox(event)">
-        <img src="Imagines/thumbnail_IMG_8451.jpg" alt="Table centerpiece featuring a small teacup character with a smiling face, a pink rose in a glass vase, and a decorative invitation card with gold castle cutout and the name Ryhanna XV. The table is set with pink tablecloth, candles, and elegant glassware, creating a festive and joyful atmosphere for a celebration" data-full="https://via.placeholder.com/1200x800.png?text=Fiesta+6" onclick="openLightbox(event)">
+
+      <div class="grid" id="photoGrid" aria-live="polite">
+        <img src="Imagines/thumbnail_IMG_1815.jpg"Letras iluminadas con decoraciones y globos plateados y azules" data-full="images/full_IMG_2011.jpg">
+        <img src="Imagines/thumbnail_IMG_2011.jpg" alt="Montaje temático Avatar con globos azules y teal" data-full="images/full_IMG_5240.jpg">
+        <img src="Imagines/thumbnail_IMG_6135.jpg" alt="Arreglo pastel con globos y flores en evento elegante" data-full="images/full_IMG_5936.jpg">
+        <img src="Imagines/thumbnail_IMG_6049.jpg"Carrito de postres con globos pastel y mesa decorada" data-full="images/full_IMG_5990.jpg">
+        <img src="Imagines/thumbnail_IMG_8447.jpg" alt="Decoración en tonos pastel para bautizo o comunión" data-full="images/full_IMG_6449.jpg">
+        <img src="Imagines/thumbnail_IMG_8451.jpg" alt="Centro de mesa temático color rosa con invitación decorativa" data-full="images/full_IMG_8451.jpg">
       </div>
     </section>
 
-    <!-- Lightbox -->
-    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
-      <img id="lightbox-img" src="" alt="Ampliada">
+
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" tabindex="-1">
+      <button id="lightboxClose" aria-label="Cerrar imagen" style="position:absolute;top:18px;right:18px;background:transparent;border:0;color:white;font-size:20px;cursor:pointer">✕</button>
+      <img id="lightbox-img" role="img" src="" alt="">
     </div>
 
-    <!-- Videos -->
-    <section id="videos" class="videos">
-<div class="section-title">
-<h2>Videos</h2>
-<div class="muted">Detrás de cámaras y montajes</div>
-</div>
-<div class="video-grid">
-<div class="video-card">
-<!-- Reemplaza el src con el enlace embed de un video válido -->
-<video controls style="width:100%;height:200px;border:0;display:block" title="Video 1">
-   <source src="Video/IMG_8842.mp4" type="video/mp4">
-  Tu navegador no soporta la reproducción de video.
-</video>
-</div>
-</div>
-</section>
+ 
+   <section id="videos" class="videos" aria-labelledby="videos-title">
+  <div class="section-title">
+    <h2 id="videos-title">Videos</h2>
+    <div class="muted">Detrás de cámaras y montajes</div>
+  </div>
 
-    <!-- Contact -->
-    <section id="contacto" class="contact">
+  <div class="video-grid">
+    <div class="video-card">
+      <div class="video-wrapper">
+        <video controls title="Video 1">
+          <source src="Video/IMG_8842.MOV" type="video/mp4">
+          Tu navegador no soporta la reproducción de video.
+        </video>
+      </div>
+    </div>
+  </div>
+</section>
+   
+    <section id="contacto" class="contact" aria-labelledby="contacto-title">
       <div class="section-title">
-        <h2>Contacto y solicitud</h2>
+        <h2 id="contacto-title">Contacto y solicitud</h2>
         <div class="muted">Cuéntanos sobre tu evento y te enviaremos una cotización</div>
       </div>
 
-      <form id="contactForm">
+      <form id="contactForm" novalidate>
         <div class="row">
           <div class="col">
             <label for="name" class="muted">Nombre</label>
@@ -183,8 +192,8 @@
         </div>
 
         <div style="display:flex;gap:10px;align-items:center">
-          <button type="submit" class="btn">Enviar solicitud</button>
-          <div id="formMsg" class="muted" style="font-size:14px"></div>
+          <button id="submitBtn" type="submit" class="btn">Enviar solicitud</button>
+          <div id="formMsg" class="muted" style="font-size:14px" aria-live="polite"></div>
         </div>
       </form>
     </section>
@@ -193,42 +202,86 @@
 
   <footer>
     <div class="foot-wrap">
-      <div class="muted">© "Yasmy Party Decor" - Todos los derechos reservados</div>
+      <div class="muted">© Yasmy Party Decor - Todos los derechos reservados</div>
       <div class="muted">Síguenos: Instagram · Facebook</div>
     </div>
   </footer>
 
   <script>
-    // Lightbox functions
-    function openLightbox(e){
-      const src = e.currentTarget.getAttribute('data-full') || e.currentTarget.src;
-      const lb = document.getElementById('lightbox');
-      const img = document.getElementById('lightbox-img');
-      img.src = src;
-      lb.classList.add('active');
-    }
-    function closeLightbox(e){
-      const lb = document.getElementById('lightbox');
-      if (e && e.target !== lb) return; // only close when background clicked
-      lb.classList.remove('active');
-      document.getElementById('lightbox-img').src = '';
-    }
+    /* Lightbox modal para galería de fotos */
+    (function(){
+      const grid = document.getElementById('photoGrid');
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const closeBtn = document.getElementById('lightboxClose');
 
-    // Simple form handler (replace with real backend integration)
-    document.getElementById('contactForm').addEventListener('submit', function(ev){
-      ev.preventDefault();
-      const form = ev.currentTarget;
-      const data = new FormData(form);
-      // Here you would send data to your server (fetch to API or Formspree/Jotform)
-      // For demo we show a success message and clear the form
-      document.getElementById('formMsg').textContent = 'Enviando...';
-      setTimeout(()=>{
-        document.getElementById('formMsg').textContent = '¡Gracias! Tu solicitud ha sido recibida. Responderemos pronto.';
-        form.reset();
-      },800);
-    });
+      function openLightbox(src, alt){
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || '';
+        lightbox.classList.add('active');
+        lightbox.setAttribute('aria-hidden', 'false');
+        // foco para accesibilidad
+        closeBtn.focus();
+      }
+
+      function closeLightbox(){
+        lightbox.classList.remove('active');
+        lightbox.setAttribute('aria-hidden', 'true');
+        lightboxImg.src = '';
+        lightboxImg.alt = '';
+      }
+
+      // Click en miniaturas
+      grid.addEventListener('click', function(e){
+        const img = e.target.closest('img');
+        if(!img) return;
+        const full = img.getAttribute('data-full') || img.src;
+        openLightbox(full, img.alt);
+      });
+
+      // Cerrar con fondo (clic fuera de imagen)
+      lightbox.addEventListener('click', function(e){
+        // si clickeó el fondo o el botón cerrar -> cerrar
+        if (e.target === lightbox || e.target === closeBtn) closeLightbox();
+      });
+
+      // Cerrar con ESC
+      document.addEventListener('keydown', function(e){
+        if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
+      });
+
+    })();
+
+    /* Form handler sencillo con bloqueo de botón mientras "envía" */
+    (function(){
+      const form = document.getElementById('contactForm');
+      const msg = document.getElementById('formMsg');
+      const btn = document.getElementById('submitBtn');
+
+      form.addEventListener('submit', function(ev){
+        ev.preventDefault();
+
+        // Validación básica HTML5
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'Enviando...';
+        msg.textContent = '';
+
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+        // Demo: simulamos envío
+        setTimeout(()=>{
+          msg.textContent = '¡Gracias! Tu solicitud ha sido recibida. Responderemos pronto.';
+          form.reset();
+          btn.disabled = false;
+          btn.textContent = 'Enviar solicitud';
+        }, 800);
+      });
+    })();
   </script>
 </body>
 </html>
-
-    
